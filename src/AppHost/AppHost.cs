@@ -12,8 +12,8 @@ IResourceBuilder<ProjectResource> backend = builder
     .AddProject<Projects.AspNetWebApi_Backend>("aspnet-webapi-backend")
     .WithEnvironment("CBS_AZURE_OPEN_AI_ENDPOINT", azureOpenAIEndpoint)
     .WithEnvironment("CBS_AZURE_OPEN_AI_KEY", azureOpenAIKey)
-    .WithEnvironment("CBS_COMIC_BOOK_GUY_AGENT_MODEL", "gpt-4.1-mini")
-    .WithEnvironment("CBS_ASSISTANT_AGENT_MODEL", "gpt-4.1-mini");
+    .WithEnvironment("CBS_COMIC_BOOK_GUY_AGENT_MODEL", "gpt-6-luna")
+    .WithEnvironment("CBS_ASSISTANT_AGENT_MODEL", "gpt-6-luna");
 
 builder.AddProject<Projects.BlazorWasm_FrontEnd>("blazor-wasm-frontend")
     .WaitFor(backend);
@@ -21,7 +21,7 @@ builder.AddProject<Projects.BlazorWasm_FrontEnd>("blazor-wasm-frontend")
 builder.AddAzureFunctionsProject<Projects.AzureFunctionApp_Backend>("azure-function-app-backend")
     .WithEnvironment("CBS_AZURE_OPEN_AI_ENDPOINT", azureOpenAIEndpoint)
     .WithEnvironment("CBS_AZURE_OPEN_AI_KEY", azureOpenAIKey)
-    .WithEnvironment("CBS_COMIC_BOOK_GUY_AGENT_MODEL", "gpt-4.1-mini")
-    .WithEnvironment("CBS_ASSISTANT_AGENT_MODEL", "gpt-4.1-mini");
+    .WithEnvironment("CBS_COMIC_BOOK_GUY_AGENT_MODEL", "gpt-6-luna")
+    .WithEnvironment("CBS_ASSISTANT_AGENT_MODEL", "gpt-6-luna");
 
 builder.Build().Run();
